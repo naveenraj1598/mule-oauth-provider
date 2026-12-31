@@ -1,0 +1,43 @@
+#%RAML 1.0
+title: sample-muleoauthAPI
+
+/MuleOauth:
+  /createClient:
+    get:
+      headers:
+        client_id: string
+        client_secret: string
+        client_name: string
+      responses:
+        200:
+          body:
+            application/json:
+              example: 
+                {
+                  "Response": "Client Created Successfully"
+                }
+          
+  /validateToken:
+    get:
+      headers:
+        Authorization: string
+      responses:
+        200:
+          body:
+            application/json:
+              example:
+                {
+                  "expires_in": 85850,
+                  "scope": "",
+                  "client_id": "da05642762abce"
+                }
+  /healthcheck:              
+    get:
+      responses:
+        200:
+          body:
+            application/json:
+              example:
+                {
+                  "APP Status" : "Application is UP and Running"
+                }
